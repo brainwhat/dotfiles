@@ -46,7 +46,6 @@ if status is-interactive
     command -q pbcopy; and alias copypath='pwd | pbcopy'
     command -q kubectl; and alias k=kubectl
     command -q python3; and alias python=python3
-    command -q eza; and alias ls=eza
     command -q bat; and alias cat=bat
 
     if command -q nvim
