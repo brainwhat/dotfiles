@@ -77,8 +77,6 @@ outer.right      = [{monitor.secondary = 0}, 10]
 # Fallback value (if you omit the key): mode.main.binding = {}
 [mode.main.binding]
 
-cmd-semicolon = 'mode disabled'
-
 # All possible keys:
 # - Letters.        a, b, c, ..., z
 # - Numbers.        0, 1, 2, ..., 9
@@ -227,8 +225,4 @@ shift-down = ['volume set 0', 'mode main']
 'T' = 'secondary'
 'Y' = 'secondary'
 'N' = 'secondary'
-
-[mode.disabled.binding]
-cmd-semicolon = 'mode main'
-esc = 'mode main'
 
