@@ -314,13 +314,17 @@
                             },
                             {
                                 "from": { "key_code": "a" },
+                                "to_after_key_up": [{ "set_variable": { "name": "hrm_a_typed", "value": 0 } }],
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "a" }],
+                                    "to_if_canceled": [
+                                        { "key_code": "a" },
+                                        { "set_variable": { "name": "hrm_a_typed", "value": 1 } }
+                                    ],
                                     "to_if_invoked": [{ "key_code": "vk_none" }]
                                 },
                                 "to_if_alone": [
                                     {
-                                        "halt": true,
+                                        "conditions": [{ "name": "hrm_a_typed", "type": "variable_unless", "value": 1 }],
                                         "key_code": "a"
                                     }
                                 ],
@@ -334,13 +338,17 @@
                             },
                             {
                                 "from": { "key_code": "s" },
+                                "to_after_key_up": [{ "set_variable": { "name": "hrm_s_typed", "value": 0 } }],
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "s" }],
+                                    "to_if_canceled": [
+                                        { "key_code": "s" },
+                                        { "set_variable": { "name": "hrm_s_typed", "value": 1 } }
+                                    ],
                                     "to_if_invoked": [{ "key_code": "vk_none" }]
                                 },
                                 "to_if_alone": [
                                     {
-                                        "halt": true,
+                                        "conditions": [{ "name": "hrm_s_typed", "type": "variable_unless", "value": 1 }],
                                         "key_code": "s"
                                     }
                                 ],
@@ -354,13 +362,17 @@
                             },
                             {
                                 "from": { "key_code": "d" },
+                                "to_after_key_up": [{ "set_variable": { "name": "hrm_d_typed", "value": 0 } }],
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "d" }],
+                                    "to_if_canceled": [
+                                        { "key_code": "d" },
+                                        { "set_variable": { "name": "hrm_d_typed", "value": 1 } }
+                                    ],
                                     "to_if_invoked": [{ "key_code": "vk_none" }]
                                 },
                                 "to_if_alone": [
                                     {
-                                        "halt": true,
+                                        "conditions": [{ "name": "hrm_d_typed", "type": "variable_unless", "value": 1 }],
                                         "key_code": "d"
                                     }
                                 ],
@@ -374,18 +386,17 @@
                             },
                             {
                                 "from": { "key_code": "f" },
+                                "to_after_key_up": [{ "set_variable": { "name": "hrm_f_typed", "value": 0 } }],
                                 "to_delayed_action": {
                                     "to_if_canceled": [
-                                        {
-                                            "halt": true,
-                                            "key_code": "f"
-                                        }
+                                        { "halt": true, "key_code": "f" },
+                                        { "set_variable": { "name": "hrm_f_typed", "value": 1 } }
                                     ],
                                     "to_if_invoked": [{ "key_code": "vk_none" }]
                                 },
                                 "to_if_alone": [
                                     {
-                                        "halt": true,
+                                        "conditions": [{ "name": "hrm_f_typed", "type": "variable_unless", "value": 1 }],
                                         "key_code": "f"
                                     }
                                 ],
@@ -704,13 +715,17 @@
                             },
                             {
                                 "from": { "key_code": "semicolon" },
+                                "to_after_key_up": [{ "set_variable": { "name": "hrm_semicolon_typed", "value": 0 } }],
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "semicolon" }],
+                                    "to_if_canceled": [
+                                        { "key_code": "semicolon" },
+                                        { "set_variable": { "name": "hrm_semicolon_typed", "value": 1 } }
+                                    ],
                                     "to_if_invoked": [{ "key_code": "vk_none" }]
                                 },
                                 "to_if_alone": [
                                     {
-                                        "halt": true,
+                                        "conditions": [{ "name": "hrm_semicolon_typed", "type": "variable_unless", "value": 1 }],
                                         "key_code": "semicolon"
                                     }
                                 ],
@@ -724,13 +739,17 @@
                             },
                             {
                                 "from": { "key_code": "l" },
+                                "to_after_key_up": [{ "set_variable": { "name": "hrm_l_typed", "value": 0 } }],
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "l" }],
+                                    "to_if_canceled": [
+                                        { "key_code": "l" },
+                                        { "set_variable": { "name": "hrm_l_typed", "value": 1 } }
+                                    ],
                                     "to_if_invoked": [{ "key_code": "vk_none" }]
                                 },
                                 "to_if_alone": [
                                     {
-                                        "halt": true,
+                                        "conditions": [{ "name": "hrm_l_typed", "type": "variable_unless", "value": 1 }],
                                         "key_code": "l"
                                     }
                                 ],
@@ -744,13 +763,17 @@
                             },
                             {
                                 "from": { "key_code": "k" },
+                                "to_after_key_up": [{ "set_variable": { "name": "hrm_k_typed", "value": 0 } }],
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "k" }],
+                                    "to_if_canceled": [
+                                        { "key_code": "k" },
+                                        { "set_variable": { "name": "hrm_k_typed", "value": 1 } }
+                                    ],
                                     "to_if_invoked": [{ "key_code": "vk_none" }]
                                 },
                                 "to_if_alone": [
                                     {
-                                        "halt": true,
+                                        "conditions": [{ "name": "hrm_k_typed", "type": "variable_unless", "value": 1 }],
                                         "key_code": "k"
                                     }
                                 ],
@@ -764,13 +787,17 @@
                             },
                             {
                                 "from": { "key_code": "j" },
+                                "to_after_key_up": [{ "set_variable": { "name": "hrm_j_typed", "value": 0 } }],
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "j" }],
+                                    "to_if_canceled": [
+                                        { "key_code": "j" },
+                                        { "set_variable": { "name": "hrm_j_typed", "value": 1 } }
+                                    ],
                                     "to_if_invoked": [{ "key_code": "vk_none" }]
                                 },
                                 "to_if_alone": [
                                     {
-                                        "halt": true,
+                                        "conditions": [{ "name": "hrm_j_typed", "type": "variable_unless", "value": 1 }],
                                         "key_code": "j"
                                     }
                                 ],
@@ -1310,13 +1337,17 @@
                         "manipulators": [
                             {
                                 "from": { "key_code": "a" },
+                                "to_after_key_up": [{ "set_variable": { "name": "hrm_a_typed", "value": 0 } }],
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "a" }],
+                                    "to_if_canceled": [
+                                        { "key_code": "a" },
+                                        { "set_variable": { "name": "hrm_a_typed", "value": 1 } }
+                                    ],
                                     "to_if_invoked": [{ "key_code": "vk_none" }]
                                 },
                                 "to_if_alone": [
                                     {
-                                        "halt": true,
+                                        "conditions": [{ "name": "hrm_a_typed", "type": "variable_unless", "value": 1 }],
                                         "key_code": "a"
                                     }
                                 ],
@@ -1330,13 +1361,17 @@
                             },
                             {
                                 "from": { "key_code": "semicolon" },
+                                "to_after_key_up": [{ "set_variable": { "name": "hrm_semicolon_typed", "value": 0 } }],
                                 "to_delayed_action": {
-                                    "to_if_canceled": [{ "key_code": "semicolon" }],
+                                    "to_if_canceled": [
+                                        { "key_code": "semicolon" },
+                                        { "set_variable": { "name": "hrm_semicolon_typed", "value": 1 } }
+                                    ],
                                     "to_if_invoked": [{ "key_code": "vk_none" }]
                                 },
                                 "to_if_alone": [
                                     {
-                                        "halt": true,
+                                        "conditions": [{ "name": "hrm_semicolon_typed", "type": "variable_unless", "value": 1 }],
                                         "key_code": "semicolon"
                                     }
                                 ],
