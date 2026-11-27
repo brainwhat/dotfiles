@@ -325,6 +325,7 @@
                                 "to_if_alone": [
                                     {
                                         "conditions": [{ "name": "hrm_a_typed", "type": "variable_unless", "value": 1 }],
+                                        "halt": true,
                                         "key_code": "a"
                                     }
                                 ],
@@ -349,6 +350,7 @@
                                 "to_if_alone": [
                                     {
                                         "conditions": [{ "name": "hrm_s_typed", "type": "variable_unless", "value": 1 }],
+                                        "halt": true,
                                         "key_code": "s"
                                     }
                                 ],
@@ -373,6 +375,7 @@
                                 "to_if_alone": [
                                     {
                                         "conditions": [{ "name": "hrm_d_typed", "type": "variable_unless", "value": 1 }],
+                                        "halt": true,
                                         "key_code": "d"
                                     }
                                 ],
@@ -397,6 +400,7 @@
                                 "to_if_alone": [
                                     {
                                         "conditions": [{ "name": "hrm_f_typed", "type": "variable_unless", "value": 1 }],
+                                        "halt": true,
                                         "key_code": "f"
                                     }
                                 ],
@@ -726,6 +730,7 @@
                                 "to_if_alone": [
                                     {
                                         "conditions": [{ "name": "hrm_semicolon_typed", "type": "variable_unless", "value": 1 }],
+                                        "halt": true,
                                         "key_code": "semicolon"
                                     }
                                 ],
@@ -750,6 +755,7 @@
                                 "to_if_alone": [
                                     {
                                         "conditions": [{ "name": "hrm_l_typed", "type": "variable_unless", "value": 1 }],
+                                        "halt": true,
                                         "key_code": "l"
                                     }
                                 ],
@@ -774,6 +780,7 @@
                                 "to_if_alone": [
                                     {
                                         "conditions": [{ "name": "hrm_k_typed", "type": "variable_unless", "value": 1 }],
+                                        "halt": true,
                                         "key_code": "k"
                                     }
                                 ],
@@ -798,6 +805,7 @@
                                 "to_if_alone": [
                                     {
                                         "conditions": [{ "name": "hrm_j_typed", "type": "variable_unless", "value": 1 }],
+                                        "halt": true,
                                         "key_code": "j"
                                     }
                                 ],
@@ -1348,6 +1356,7 @@
                                 "to_if_alone": [
                                     {
                                         "conditions": [{ "name": "hrm_a_typed", "type": "variable_unless", "value": 1 }],
+                                        "halt": true,
                                         "key_code": "a"
                                     }
                                 ],
@@ -1372,6 +1381,7 @@
                                 "to_if_alone": [
                                     {
                                         "conditions": [{ "name": "hrm_semicolon_typed", "type": "variable_unless", "value": 1 }],
+                                        "halt": true,
                                         "key_code": "semicolon"
                                     }
                                 ],
