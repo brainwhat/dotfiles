@@ -10,7 +10,9 @@
 //     between: it types its letter;
 //   - press any other key before the threshold: the home row key types its
 //     letter first, then the other key goes through (fast rolls stay letters);
-//   - hold it past the threshold: it becomes its modifier until released.
+//   - hold it past the threshold: it becomes its modifier until released;
+//   - press several home row keys within the chord window (k+l): they decide
+//     together, so holding them gives several modifiers at once (shift+cmd).
 //
 // Keys from keyboards in `ignoredDevices` pass through untouched.
 // Typing in Secure Event Input (password fields, lock screen) never reaches the
@@ -26,7 +28,8 @@ import IOKit.hid
 
 // MARK: - Configuration
 
-let holdThreshold: TimeInterval = 0.135
+let holdThreshold: TimeInterval = 0.135  // Karabiner basic.to_if_held_down_threshold_milliseconds
+let chordWindow: TimeInterval = 0.050  // Karabiner basic.simultaneous_threshold_milliseconds
 
 struct Mod: Equatable {
     let keycode: CGKeyCode  // virtual keycode of the modifier key
@@ -98,7 +101,14 @@ struct Engine {
     }
 
     private(set) var states: [CGKeyCode: State] = [:]
-    private(set) var pending: CGKeyCode?
+    // Undecided keys in press order. Keys pressed within `chordWindow` of the
+    // first one form a chord and turn into modifiers together.
+    private var pendingKeys: [(code: CGKeyCode, time: TimeInterval)] = []
+
+    var pending: [CGKeyCode] { pendingKeys.map(\.code) }
+
+    // When the oldest undecided key, and its chord, become modifiers.
+    var holdDeadline: TimeInterval? { pendingKeys.first.map { $0.time + holdThreshold } }
 
     var activeFlags: UInt64 {
         var flags: UInt64 = 0
@@ -109,16 +119,22 @@ struct Engine {
         return flags
     }
 
-    private mutating func resolvePendingAsTap(_ phys: UInt64) -> [Synth] {
-        guard let code = pending else { return [] }
-        pending = nil
-        states[code] = .tapped
+    // Type the first `count` undecided keys as letters, in press order.
+    private mutating func tapPending(first count: Int, phys: UInt64) -> [Synth] {
+        let keys = pendingKeys.prefix(count).map(\.code)
+        pendingKeys.removeFirst(count)
         let flags = phys | activeFlags
-        return [.key(code, down: true, flags: flags), .key(code, down: false, flags: flags)]
+        var synth: [Synth] = []
+        for code in keys {
+            states[code] = .tapped
+            synth += [.key(code, down: true, flags: flags), .key(code, down: false, flags: flags)]
+        }
+        return synth
     }
 
     mutating func keyDown(
-        _ code: CGKeyCode, isRepeat: Bool, phys: UInt64, fromIgnoredDevice: () -> Bool
+        _ code: CGKeyCode, at time: TimeInterval, isRepeat: Bool, phys: UInt64,
+        fromIgnoredDevice: () -> Bool
     ) -> Decision {
         if homeRow[code] != nil {
             if let state = states[code] {
@@ -132,51 +148,64 @@ struct Engine {
                 states[code] = .passthrough
                 return Decision()
             }
-            let synth = resolvePendingAsTap(phys)
+            var synth: [Synth] = []
+            if let first = pendingKeys.first, time - first.time > chordWindow {
+                // Too late to join a chord: a roll, so the earlier keys are letters.
+                synth = tapPending(first: pendingKeys.count, phys: phys)
+            }
             states[code] = .pending
-            pending = code
+            pendingKeys.append((code, time))
             return Decision(synth: synth, original: .drop)
         }
-        if pending != nil {
-            return Decision(synth: resolvePendingAsTap(phys), original: .postAfter)
+        if !pendingKeys.isEmpty {
+            return Decision(synth: tapPending(first: pendingKeys.count, phys: phys), original: .postAfter)
         }
         return Decision()
     }
 
     mutating func keyUp(_ code: CGKeyCode, phys: UInt64) -> Decision {
-        guard homeRow[code] != nil, let state = states.removeValue(forKey: code) else {
+        guard homeRow[code] != nil, let state = states[code] else {
             return Decision()
         }
         switch state {
         case .passthrough:
+            states[code] = nil
             return Decision()
         case .tapped:
+            states[code] = nil
             return Decision(original: .drop)
         case .pending:
-            pending = nil
-            let flags = phys | activeFlags
-            return Decision(
-                synth: [.key(code, down: true, flags: flags), .key(code, down: false, flags: flags)],
-                original: .drop)
+            // Released early: it and every key pressed before it are letters.
+            // Keys pressed after it stay undecided.
+            let index = pendingKeys.firstIndex { $0.code == code }!
+            let synth = tapPending(first: index + 1, phys: phys)
+            states[code] = nil
+            return Decision(synth: synth, original: .drop)
         case .held:
+            states[code] = nil
             return Decision(
                 synth: [.modifier(homeRow[code]!.keycode, flags: phys | activeFlags)],
                 original: .drop)
         }
     }
 
-    mutating func holdTimerFired(_ code: CGKeyCode, phys: UInt64) -> [Synth] {
-        guard pending == code else { return [] }
-        pending = nil
-        states[code] = .held
-        return [.modifier(homeRow[code]!.keycode, flags: phys | activeFlags)]
+    mutating func holdTimerFired(now: TimeInterval, phys: UInt64) -> [Synth] {
+        guard let deadline = holdDeadline, now >= deadline - 0.001 else { return [] }
+        let keys = pendingKeys.map(\.code)
+        pendingKeys = []
+        var synth: [Synth] = []
+        for code in keys {
+            states[code] = .held
+            synth.append(.modifier(homeRow[code]!.keycode, flags: phys | activeFlags))
+        }
+        return synth
     }
 
     // Drop a key whose key-up never arrived (Secure Event Input, tap disabled).
     // A pending key types nothing: it may have been pressed in a password field.
     mutating func forget(_ code: CGKeyCode, phys: UInt64) -> [Synth] {
         guard let state = states.removeValue(forKey: code) else { return [] }
-        if pending == code { pending = nil }
+        pendingKeys.removeAll { $0.code == code }
         if state == .held {
             return [.modifier(homeRow[code]!.keycode, flags: phys | activeFlags)]
         }
@@ -318,11 +347,25 @@ func log(_ message: String) {
 
     let none: UInt64 = 0
     let ctrl = lCtrl.generic | lCtrl.device
+    let cmd = lCmd.generic | lCmd.device
     let opt = lOpt.generic | lOpt.device
     let shift = lShift.generic | lShift.device
-    let notIgnored: () -> Bool = { false }
     let a: CGKeyCode = 0, s: CGKeyCode = 1, d: CGKeyCode = 2, f: CGKeyCode = 3
+    let k: CGKeyCode = 40, l: CGKeyCode = 37
     let t: CGKeyCode = 17, c: CGKeyCode = 8
+
+    func down(
+        _ e: inout Engine, _ code: CGKeyCode, at time: TimeInterval, phys: UInt64 = 0,
+        isRepeat: Bool = false, ignored: Bool = false
+    ) -> Decision {
+        e.keyDown(code, at: time, isRepeat: isRepeat, phys: phys, fromIgnoredDevice: { ignored })
+    }
+
+    // Fires the hold timer as the runtime would: at the engine's deadline.
+    func hold(_ e: inout Engine, phys: UInt64 = 0) -> [Synth] {
+        guard let deadline = e.holdDeadline else { return [] }
+        return e.holdTimerFired(now: deadline, phys: phys)
+    }
 
     func tap(_ code: CGKeyCode, _ flags: UInt64 = 0) -> [Synth] {
         [.key(code, down: true, flags: flags), .key(code, down: false, flags: flags)]
@@ -330,41 +373,99 @@ func log(_ message: String) {
 
     do {  // tap alone types the letter on release
         var e = Engine()
-        expect(e.keyDown(a, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored),
-               Decision(original: .drop), "tap: down")
-        expect(e.pending, a, "tap: pending")
+        expect(down(&e, a, at: 0), Decision(original: .drop), "tap: down")
+        expect(e.pending, [a], "tap: pending")
         expect(e.keyUp(a, phys: none), Decision(synth: tap(a), original: .drop), "tap: up")
         expect(e.trackedKeys.isEmpty, true, "tap: clean")
     }
 
-    do {  // roll a -> s stays letters, in order, once each
+    do {  // roll a -> s (outside the chord window) stays letters, in order, once each
         var e = Engine()
-        _ = e.keyDown(a, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored)
-        expect(e.keyDown(s, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored),
-               Decision(synth: tap(a), original: .drop), "roll: s down types a")
+        _ = down(&e, a, at: 0)
+        expect(down(&e, s, at: 0.070), Decision(synth: tap(a), original: .drop), "roll: s down types a")
         expect(e.keyUp(a, phys: none), Decision(original: .drop), "roll: a up silent")
         expect(e.keyUp(s, phys: none), Decision(synth: tap(s), original: .drop), "roll: s up types s")
         expect(e.trackedKeys.isEmpty, true, "roll: clean")
     }
 
-    do {  // roll into a normal key: a first, then t
+    do {  // fast roll inside the chord window, released before the threshold: letters
         var e = Engine()
-        _ = e.keyDown(a, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored)
-        expect(e.keyDown(t, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored),
-               Decision(synth: tap(a), original: .postAfter), "at: t down")
-        expect(e.keyUp(a, phys: none), Decision(original: .drop), "at: a up")
-        expect(e.keyUp(t, phys: none), Decision(), "at: t up passes")
-        expect(e.activeFlags, none, "at: no mods")
+        _ = down(&e, a, at: 0)
+        expect(down(&e, s, at: 0.030), Decision(original: .drop), "fast roll: s joins chord")
+        expect(e.keyUp(a, phys: none), Decision(synth: tap(a), original: .drop), "fast roll: a up types a")
+        expect(e.pending, [s], "fast roll: s still undecided")
+        expect(e.keyUp(s, phys: none), Decision(synth: tap(s), original: .drop), "fast roll: s up types s")
+        expect(e.trackedKeys.isEmpty, true, "fast roll: clean")
+    }
+
+    do {  // chord released in reverse order: both letters, in press order
+        var e = Engine()
+        _ = down(&e, a, at: 0)
+        _ = down(&e, s, at: 0.020)
+        expect(e.keyUp(s, phys: none), Decision(synth: tap(a) + tap(s), original: .drop),
+               "reverse: s up types a then s")
+        expect(e.keyUp(a, phys: none), Decision(original: .drop), "reverse: a up silent")
+        expect(e.trackedKeys.isEmpty, true, "reverse: clean")
+    }
+
+    do {  // k+l chord held: shift and cmd together
+        var e = Engine()
+        _ = down(&e, k, at: 0)
+        _ = down(&e, l, at: 0.030)
+        expect(e.holdDeadline, holdThreshold, "chord: deadline from first key")
+        let rs = rShift.generic | rShift.device, rc = rCmd.generic | rCmd.device
+        expect(hold(&e), [.modifier(60, flags: rs), .modifier(54, flags: rs | rc)], "chord: shift+cmd down")
+        expect(down(&e, c, at: 0.200), Decision(), "chord: c passes")
+        expect(e.activeFlags, rs | rc, "chord: shift+cmd on c")
+        expect(e.keyUp(k, phys: none), Decision(synth: [.modifier(60, flags: rc)], original: .drop),
+               "chord: shift up keeps cmd")
+        expect(e.keyUp(l, phys: none), Decision(synth: [.modifier(54, flags: none)], original: .drop),
+               "chord: cmd up")
+    }
+
+    do {  // a+s+d three-key chord
+        var e = Engine()
+        _ = down(&e, a, at: 0)
+        _ = down(&e, s, at: 0.010)
+        _ = down(&e, d, at: 0.040)
+        _ = hold(&e)
+        expect(e.activeFlags, ctrl | cmd | shift, "triple chord: ctrl+cmd+shift")
+    }
+
+    do {  // chord interrupted by a normal key: letters, in order, then the key
+        var e = Engine()
+        _ = down(&e, k, at: 0)
+        _ = down(&e, l, at: 0.020)
+        expect(down(&e, t, at: 0.060), Decision(synth: tap(k) + tap(l), original: .postAfter),
+               "chord+t: k l then t")
+        expect(e.activeFlags, none, "chord+t: no mods")
+    }
+
+    do {  // a key later than the chord window ends the chord: earlier keys are letters
+        var e = Engine()
+        _ = down(&e, a, at: 0)
+        _ = down(&e, s, at: 0.020)
+        expect(down(&e, d, at: 0.080), Decision(synth: tap(a) + tap(s), original: .drop),
+               "late third: a s typed")
+        expect(e.pending, [d], "late third: d undecided")
+        expect(e.holdDeadline, 0.080 + holdThreshold, "late third: d's own deadline")
+    }
+
+    do {  // a later key that is released early keeps the hold timer of the first
+        var e = Engine()
+        _ = down(&e, a, at: 0)
+        _ = down(&e, s, at: 0.030)
+        _ = e.keyUp(a, phys: none)
+        expect(e.holdDeadline, 0.030 + holdThreshold, "after release: deadline from s")
+        expect(hold(&e), [.modifier(55, flags: cmd)], "after release: s becomes cmd")
     }
 
     do {  // hold a then c: ctrl-c
         var e = Engine()
-        _ = e.keyDown(a, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored)
-        expect(e.holdTimerFired(a, phys: none), [.modifier(59, flags: ctrl)], "hold: ctrl down")
-        expect(e.keyDown(a, isRepeat: true, phys: none, fromIgnoredDevice: notIgnored),
-               Decision(original: .drop), "hold: repeat swallowed")
-        expect(e.keyDown(c, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored),
-               Decision(), "hold: c passes")
+        _ = down(&e, a, at: 0)
+        expect(hold(&e), [.modifier(59, flags: ctrl)], "hold: ctrl down")
+        expect(down(&e, a, at: 0.300, isRepeat: true), Decision(original: .drop), "hold: repeat swallowed")
+        expect(down(&e, c, at: 0.400), Decision(), "hold: c passes")
         expect(e.activeFlags, ctrl, "hold: ctrl active for c")
         expect(e.keyUp(c, phys: none), Decision(), "hold: c up")
         expect(e.keyUp(a, phys: none), Decision(synth: [.modifier(59, flags: none)], original: .drop),
@@ -372,59 +473,50 @@ func log(_ message: String) {
         expect(e.activeFlags, none, "hold: released")
     }
 
-    do {  // stacked mods: hold f (opt), hold d (shift), tap s while both held
+    do {  // early timer does nothing; stale timer does nothing
         var e = Engine()
-        _ = e.keyDown(f, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored)
-        _ = e.holdTimerFired(f, phys: none)
-        _ = e.keyDown(d, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored)
-        expect(e.holdTimerFired(d, phys: none), [.modifier(56, flags: opt | shift)], "stack: shift down")
-        _ = e.keyDown(s, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored)
+        _ = down(&e, a, at: 0)
+        expect(e.holdTimerFired(now: 0.050, phys: none), [], "early timer")
+        _ = e.keyUp(a, phys: none)
+        expect(e.holdTimerFired(now: 1, phys: none), [], "stale timer")
+    }
+
+    do {  // stacked mods one after the other: hold f (opt), hold d (shift), tap s
+        var e = Engine()
+        _ = down(&e, f, at: 0)
+        _ = hold(&e)
+        _ = down(&e, d, at: 0.300)
+        expect(hold(&e), [.modifier(56, flags: opt | shift)], "stack: shift down")
+        _ = down(&e, s, at: 0.600)
         expect(e.keyUp(s, phys: none), Decision(synth: tap(s, opt | shift), original: .drop),
                "stack: opt-shift-s")
         expect(e.keyUp(d, phys: none), Decision(synth: [.modifier(56, flags: opt)], original: .drop),
                "stack: shift up keeps opt")
     }
 
-    do {  // a stale timer for a key that already resolved does nothing
-        var e = Engine()
-        _ = e.keyDown(a, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored)
-        _ = e.keyUp(a, phys: none)
-        expect(e.holdTimerFired(a, phys: none), [], "stale timer")
-    }
-
     do {  // physical shift and caps lock carry into the typed letter
         var e = Engine()
         let phys = CGEventFlags.maskShift.rawValue | 0x2
-        _ = e.keyDown(a, isRepeat: false, phys: phys, fromIgnoredDevice: notIgnored)
+        _ = down(&e, a, at: 0, phys: phys)
         expect(e.keyUp(a, phys: phys), Decision(synth: tap(a, phys), original: .drop), "shift-a")
     }
 
     do {  // ignored keyboard passes through, including repeats and key-up
         var e = Engine()
-        expect(e.keyDown(a, isRepeat: false, phys: none, fromIgnoredDevice: { true }), Decision(),
-               "zmk: down passes")
-        expect(e.keyDown(a, isRepeat: true, phys: none, fromIgnoredDevice: { true }), Decision(),
-               "zmk: repeat passes")
+        expect(down(&e, a, at: 0, ignored: true), Decision(), "zmk: down passes")
+        expect(down(&e, a, at: 0.5, isRepeat: true, ignored: true), Decision(), "zmk: repeat passes")
         expect(e.keyUp(a, phys: none), Decision(), "zmk: up passes")
         expect(e.trackedKeys.isEmpty, true, "zmk: clean")
     }
 
     do {  // a lost key-up releases a held mod and types nothing for a pending key
         var e = Engine()
-        _ = e.keyDown(a, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored)
-        _ = e.holdTimerFired(a, phys: none)
-        _ = e.keyDown(s, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored)
+        _ = down(&e, a, at: 0)
+        _ = hold(&e)
+        _ = down(&e, s, at: 0.300)
         expect(e.releaseAll(phys: none), [.modifier(59, flags: none)], "lost: release")
         expect(e.trackedKeys.isEmpty, true, "lost: clean")
-        expect(e.pending, nil, "lost: no pending")
-    }
-
-    do {  // tapping a home row key while another is held applies the mod
-        var e = Engine()
-        _ = e.keyDown(f, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored)
-        _ = e.holdTimerFired(f, phys: none)
-        _ = e.keyDown(d, isRepeat: false, phys: none, fromIgnoredDevice: notIgnored)
-        expect(e.keyUp(d, phys: none), Decision(synth: tap(d, opt), original: .drop), "opt-d")
+        expect(e.pending, [], "lost: no pending")
     }
 
     print(failures == 0 ? "all tests passed" : "\(failures) test(s) failed")
@@ -443,7 +535,7 @@ func log(_ message: String) {
     var engine = Engine()
     var eventTap: CFMachPort?
     var holdTimer: Timer?
-    var holdTimerKey: CGKeyCode?
+    var holdTimerDeadline: TimeInterval?
     var physicalFlags: UInt64 = 0
     var keyboardType: Int64 = 0
 
@@ -471,14 +563,18 @@ func log(_ message: String) {
         }
     }
 
+    func uptime() -> TimeInterval { ProcessInfo.processInfo.systemUptime }
+
     func syncHoldTimer() {
-        if engine.pending == holdTimerKey { return }
+        let deadline = engine.holdDeadline
+        if deadline == holdTimerDeadline { return }
         holdTimer?.invalidate()
         holdTimer = nil
-        holdTimerKey = engine.pending
-        guard let code = holdTimerKey else { return }
-        let timer = Timer(timeInterval: holdThreshold, repeats: false) { _ in
-            post(engine.holdTimerFired(code, phys: physicalFlags))
+        holdTimerDeadline = deadline
+        guard let deadline else { return }
+        let timer = Timer(timeInterval: max(0, deadline - uptime()), repeats: false) { _ in
+            holdTimerDeadline = nil
+            post(engine.holdTimerFired(now: uptime(), phys: physicalFlags))
             syncHoldTimer()
         }
         timer.tolerance = 0
@@ -519,6 +615,7 @@ func log(_ message: String) {
             }
             decision = engine.keyDown(
                 code,
+                at: uptime(),
                 isRepeat: event.getIntegerValueField(.keyboardEventAutorepeat) != 0,
                 phys: physicalFlags,
                 fromIgnoredDevice: { devices.pressCameFromIgnoredDevice(code) })
