@@ -1,0 +1,64 @@
+#!/bin/bash
+# Switch between window managers: wm rift | wm aerospace | wm (show status)
+# Rift runs as the local.rift launch agent and is back at the next login.
+set -u
+
+agent=$HOME/Library/LaunchAgents/local.rift.plist
+domain=gui/$(id -u)
+cli=/opt/homebrew/bin/rift-cli
+log=$HOME/Library/Logs/rift.log
+
+# Rift runs a second "rift --recover-windows" process that brings hidden windows
+# back once the main one exits, so never signal that one.
+rift_pid() { pgrep -fl '/rift( |$)' | awk '$2 ~ /\/rift$/ && !/--recover-windows|--settings/ {print $1; exit}'; }
+aerospace_pid() { pgrep -x AeroSpace; }
+
+wait_gone() { # function name, seconds
+    for _ in $(seq $(($2 * 10))); do [ -z "$($1)" ] && return 0; sleep 0.1; done
+    return 1
+}
+
+start_aerospace() { open -g -a AeroSpace && echo "AeroSpace is running"; }
+
+stop_rift() {
+    local pid; pid=$(rift_pid)
+    [ -z "$pid" ] && return 0
+    # The agent restarts Rift after a crash, so unload it instead of killing Rift.
+    launchctl bootout "$domain/local.rift" 2>/dev/null || kill "$pid"
+    wait_gone rift_pid 5 || { echo "Rift (pid $pid) did not quit" >&2; return 1; }
+    sleep 1 # let the recovery process put the windows back
+}
+
+case "${1:-status}" in
+rift)
+    [ -n "$(rift_pid)" ] && { echo "Rift is already running"; exit 0; }
+    if [ -n "$(aerospace_pid)" ]; then
+        osascript -e 'quit app "AeroSpace"'
+        wait_gone aerospace_pid 5 || { echo "AeroSpace did not quit" >&2; exit 1; }
+    fi
+    launchctl bootout "$domain/local.rift" 2>/dev/null && sleep 1 # loaded, but not running
+    launchctl bootstrap "$domain" "$agent" || echo "could not load $agent" >&2
+    for _ in $(seq 50); do
+        "$cli" query workspaces >/dev/null 2>&1 && { echo "Rift is running. To go back: wm aerospace"; exit 0; }
+        sleep 0.2
+    done
+    echo "Rift did not start, going back to AeroSpace. Log: $log" >&2
+    tail -5 "$log" >&2
+    stop_rift
+    start_aerospace
+    exit 1
+    ;;
+aerospace)
+    stop_rift || exit 1
+    start_aerospace
+    ;;
+status)
+    [ -n "$(rift_pid)" ] && echo "rift"
+    [ -n "$(aerospace_pid)" ] && echo "aerospace"
+    exit 0
+    ;;
+*)
+    echo "usage: wm [rift|aerospace|status]" >&2
+    exit 2
+    ;;
+esac

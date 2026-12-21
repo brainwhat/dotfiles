@@ -3,5 +3,7 @@
 .aerospace.toml
 .config/karabiner
 .config/hrm
+.config/rift
+.local/bin/wm
 Library
 {{ end }}

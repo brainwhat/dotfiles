@@ -1,0 +1,174 @@
+# Rift set up to behave like ~/.aerospace.toml: Option + letter opens the
+# workspace with that letter. Every available option is described in
+# /opt/homebrew/opt/rift/share/rift/rift.default.toml
+
+[settings]
+# Rift treats a missing default_disable as true and then manages nothing.
+default_disable = false
+animate = false
+focus_follows_mouse = false
+mouse_follows_focus = true
+mouse_hides_on_focus = false
+auto_switch_workspace_on_activation = true
+hot_reload = true
+# hrm posts quick presses of A S D F J K L ; past the point where Rift listens.
+# This helper catches Option + those keys and exits together with Rift.
+run_on_start = ["/bin/sh -c 'exec \"$HOME/.config/rift/homerow-keys\"'"]
+
+[settings.layout]
+mode = "traditional"
+
+# Like the AeroSpace accordion with accordion-padding = 25.
+[settings.layout.stack]
+stack_offset = 25.0
+default_orientation = "same"
+
+[settings.layout.gaps.outer]
+top = 0
+left = 0
+bottom = 0
+right = 0
+
+[settings.layout.gaps.inner]
+horizontal = 10
+vertical = 0
+
+[settings.ui.stack_line]
+enabled = false
+
+# The current workspace letter in the menu bar.
+[settings.ui.menu_bar]
+enabled = true
+mode = "active"
+active_label = "name"
+display_style = "text"
+
+[virtual_workspaces]
+# One set of workspaces shared by all monitors, as in AeroSpace.
+mode = "global"
+enabled = true
+default_workspace_count = 31
+default_workspace = 2
+auto_assign_windows = true
+preserve_focus_per_workspace = true
+# homerow-keys.swift addresses workspaces by position: keep both lists in sync.
+workspace_names = ["A", "B", "C", "D", "E", "F", "G", "I", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+# AeroSpace pinned these to the "secondary" monitor. Rift has no such selector;
+# "bottom" (lowest screen center) picks the same one in every arrangement used so far.
+workspace_rules = [
+  { workspace = "T", display = "bottom" },
+  { workspace = "Y", display = "bottom" },
+  { workspace = "N", display = "bottom" },
+  { workspace = "1", display = "bottom" },
+  { workspace = "2", display = "bottom" },
+  { workspace = "3", display = "bottom" },
+]
+app_rules = [
+  { app_id = "ru.keepcoder.Telegram", workspace = "T" },
+  { app_id = "com.apple.ActivityMonitor", workspace = "T" },
+  { app_id = "com.ardia.browser", workspace = "B" },
+  { app_id = "app.zen-browser.zen", workspace = "B" },
+  { app_id = "md.obsidian", workspace = "N" },
+  { app_id = "com.mitchellh.ghostty", workspace = "C" },
+  { app_id = "com.openai.codex", workspace = "C" },
+  { app_id = "com.anthropic.claudefordesktop", workspace = "C" },
+  { app_id = "org.keepassxc.keepassxc", workspace = "Q" },
+  { app_id = "com.apple.Safari", workspace = "Y" },
+  { app_id = "Mattermost.Desktop", workspace = "W" },
+  { app_id = "com.microsoft.SkypeForBusiness", workspace = "W" },
+]
+
+[keys]
+"Alt + H" = { move_focus = "left" }
+"Alt + J" = { move_focus = "down" }
+"Alt + K" = { move_focus = "up" }
+"Alt + L" = { move_focus = "right" }
+
+"Alt + Shift + H" = { move_node = "left" }
+"Alt + Shift + J" = { move_node = "down" }
+"Alt + Shift + K" = { move_node = "up" }
+"Alt + Shift + L" = { move_node = "right" }
+
+"Alt + Shift + Left" = { join_window = "left" }
+"Alt + Shift + Down" = { join_window = "down" }
+"Alt + Shift + Up" = { join_window = "up" }
+"Alt + Shift + Right" = { join_window = "right" }
+
+"Alt + Slash" = "toggle_orientation"
+"Alt + Comma" = "toggle_stack"
+"Alt + Minus" = { resize_window_shrink = "smart" }
+"Alt + Equal" = { resize_window_grow = "smart" }
+"Alt + Shift + Space" = "toggle_window_floating"
+
+"Alt + Tab" = "switch_to_last_workspace"
+"Alt + Shift + Tab" = { move_workspace_to_display = { selector = "right", wrap_around = true } }
+"Alt + Shift + Semicolon" = { binding_mode = "service" }
+
+"Alt + A" = { switch_to_workspace = "A" }
+"Alt + B" = { switch_to_workspace = "B" }
+"Alt + C" = { switch_to_workspace = "C" }
+"Alt + D" = { switch_to_workspace = "D" }
+"Alt + E" = { switch_to_workspace = "E" }
+"Alt + F" = { switch_to_workspace = "F" }
+"Alt + G" = { switch_to_workspace = "G" }
+"Alt + I" = { switch_to_workspace = "I" }
+"Alt + M" = { switch_to_workspace = "M" }
+"Alt + N" = { switch_to_workspace = "N" }
+"Alt + O" = { switch_to_workspace = "O" }
+"Alt + P" = { switch_to_workspace = "P" }
+"Alt + Q" = { switch_to_workspace = "Q" }
+"Alt + R" = { switch_to_workspace = "R" }
+"Alt + S" = { switch_to_workspace = "S" }
+"Alt + T" = { switch_to_workspace = "T" }
+"Alt + U" = { switch_to_workspace = "U" }
+"Alt + V" = { switch_to_workspace = "V" }
+"Alt + W" = { switch_to_workspace = "W" }
+"Alt + X" = { switch_to_workspace = "X" }
+"Alt + Y" = { switch_to_workspace = "Y" }
+"Alt + Z" = { switch_to_workspace = "Z" }
+"Alt + 1" = { switch_to_workspace = "1" }
+"Alt + 2" = { switch_to_workspace = "2" }
+"Alt + 3" = { switch_to_workspace = "3" }
+"Alt + 4" = { switch_to_workspace = "4" }
+"Alt + 5" = { switch_to_workspace = "5" }
+"Alt + 6" = { switch_to_workspace = "6" }
+"Alt + 7" = { switch_to_workspace = "7" }
+"Alt + 8" = { switch_to_workspace = "8" }
+"Alt + 9" = { switch_to_workspace = "9" }
+
+"Alt + Shift + B" = { move_window_to_workspace = "B" }
+"Alt + Shift + C" = { move_window_to_workspace = "C" }
+"Alt + Shift + D" = { move_window_to_workspace = "D" }
+"Alt + Shift + E" = { move_window_to_workspace = "E" }
+"Alt + Shift + F" = { move_window_to_workspace = "F" }
+"Alt + Shift + G" = { move_window_to_workspace = "G" }
+"Alt + Shift + I" = { move_window_to_workspace = "I" }
+"Alt + Shift + M" = { move_window_to_workspace = "M" }
+"Alt + Shift + N" = { move_window_to_workspace = "N" }
+"Alt + Shift + O" = { move_window_to_workspace = "O" }
+"Alt + Shift + P" = { move_window_to_workspace = "P" }
+"Alt + Shift + Q" = { move_window_to_workspace = "Q" }
+"Alt + Shift + R" = { move_window_to_workspace = "R" }
+"Alt + Shift + S" = { move_window_to_workspace = "S" }
+"Alt + Shift + T" = { move_window_to_workspace = "T" }
+"Alt + Shift + U" = { move_window_to_workspace = "U" }
+"Alt + Shift + V" = { move_window_to_workspace = "V" }
+"Alt + Shift + W" = { move_window_to_workspace = "W" }
+"Alt + Shift + X" = { move_window_to_workspace = "X" }
+"Alt + Shift + Y" = { move_window_to_workspace = "Y" }
+"Alt + Shift + Z" = { move_window_to_workspace = "Z" }
+"Alt + Shift + 1" = { move_window_to_workspace = "1" }
+"Alt + Shift + 2" = { move_window_to_workspace = "2" }
+"Alt + Shift + 3" = { move_window_to_workspace = "3" }
+"Alt + Shift + 4" = { move_window_to_workspace = "4" }
+"Alt + Shift + 5" = { move_window_to_workspace = "5" }
+"Alt + Shift + 6" = { move_window_to_workspace = "6" }
+"Alt + Shift + 7" = { move_window_to_workspace = "7" }
+"Alt + Shift + 8" = { move_window_to_workspace = "8" }
+"Alt + Shift + 9" = { move_window_to_workspace = "9" }
+
+[binding_modes.service]
+"Escape" = ["reload_config", { binding_mode = "default" }]
+"R" = ["balance", { binding_mode = "default" }]
+"F" = ["toggle_window_floating", { binding_mode = "default" }]
+"Space" = ["toggle_window_floating", { binding_mode = "default" }]
