@@ -16,7 +16,7 @@
 //
 // Keys from keyboards in `ignoredDevices` pass through untouched.
 // Typing in Secure Event Input (password fields, lock screen) never reaches the
-// tap, so the home row keys type plain letters there.
+// tap. There secure-input.swift switches on the home row rule in Karabiner.
 //
 // Build and test: ~/.config/hrm/build.sh [test]
 
