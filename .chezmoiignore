@@ -1,3 +1,7 @@
+# Agent instructions for this source directory, not for $HOME.
+AGENTS.md
+CLAUDE.md
+
 {{ if ne .chezmoi.os "darwin" }}
 # These programs are only configured on macOS.
 .aerospace.toml
