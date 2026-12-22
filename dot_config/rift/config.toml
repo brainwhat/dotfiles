@@ -11,9 +11,10 @@ mouse_follows_focus = true
 mouse_hides_on_focus = false
 auto_switch_workspace_on_activation = true
 hot_reload = true
-# Rift misses quick presses of A S D F J K L ; (hrm posts them past the point where
-# Rift listens) and every key in password fields. This helper catches those and
-# exits together with Rift. It has its own copy of [keys]: change both.
+# hrm posts quick presses of A S D F J K L ; past the point where Rift listens.
+# This helper catches Option + those keys and exits together with Rift.
+# In password fields Rift sees no keys at all; there Karabiner runs its own copy
+# of [keys], so change karabiner.json too.
 run_on_start = ["/bin/sh -c 'exec \"$HOME/.config/rift/homerow-keys\"'"]
 
 [settings.layout]

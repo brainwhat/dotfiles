@@ -858,6 +858,731 @@
                                 "type": "basic"
                             }
                         ]
+                    },
+                    {
+                        "description": "Rift Option bindings from ~/.config/rift/config.toml (only while secure_input is set by hrm-secure-input)",
+                        "manipulators": [
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute window focus left" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "j",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute window focus down" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "k",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute window focus up" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute window focus right" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute layout move-node left" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "j",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute layout move-node down" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "k",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute layout move-node up" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute layout move-node right" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "left_arrow",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute layout join-window left" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "down_arrow",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute layout join-window down" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "up_arrow",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute layout join-window up" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "right_arrow",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute layout join-window right" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "slash",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute layout toggle-orientation" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "comma",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute layout toggle-stack" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "hyphen",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute window resize-shrink --orientation smart" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "equal_sign",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute window resize-grow --orientation smart" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute window toggle-float" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "tab",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace last" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "tab",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute display move-workspace --direction right --wrap-around" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "a",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 0" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "b",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 1" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 2" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "d",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 3" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "e",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 4" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "f",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 5" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "g",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 6" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "i",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 7" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "m",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 8" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "n",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 9" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "o",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 10" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "p",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 11" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "q",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 12" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "r",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 13" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "s",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 14" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "t",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 15" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "u",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 16" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "v",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 17" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "w",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 18" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "x",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 19" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "y",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 20" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "z",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 21" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "1",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 22" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "2",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 23" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "3",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 24" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "4",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 25" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "5",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 26" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "6",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 27" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "7",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 28" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "8",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 29" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "9",
+                                    "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace switch 30" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "b",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 1" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 2" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "d",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 3" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "e",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 4" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "f",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 5" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "g",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 6" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "i",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 7" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "m",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 8" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "n",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 9" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "o",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 10" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "p",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 11" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "q",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 12" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "r",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 13" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "s",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 14" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "t",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 15" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "u",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 16" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "v",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 17" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "w",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 18" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "x",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 19" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "y",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 20" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "z",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 21" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "1",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 22" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "2",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 23" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "3",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 24" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "4",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 25" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "5",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 26" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "6",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 27" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "7",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 28" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "8",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 29" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [{ "name": "secure_input", "type": "variable_if", "value": 1 }],
+                                "from": {
+                                    "key_code": "9",
+                                    "modifiers": { "mandatory": ["option", "shift"], "optional": ["caps_lock"] }
+                                },
+                                "to": [{ "repeat": false, "shell_command": "/opt/homebrew/bin/rift-cli execute workspace move-window 30" }],
+                                "type": "basic"
+                            }
+                        ]
                     }
                 ]
             },
