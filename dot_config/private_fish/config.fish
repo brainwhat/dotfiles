@@ -62,3 +62,8 @@ end
 if status is-interactive
     atuin init fish --disable-up-arrow | source
 end
+
+# opencode installs here; the directory exists only on hosts that have it.
+if test -d "$HOME/.opencode/bin"
+    fish_add_path "$HOME/.opencode/bin"
+end

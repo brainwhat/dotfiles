@@ -9,22 +9,26 @@
     let
       # AlphaVPS4G reported x86_64 Linux during the read-only inventory.
       system = "x86_64-linux";
-      pkgs = import nixpkgs {
-        inherit system;
+      pkgs = import nixpkgs { inherit system; };
 
-        # Claude Code is distributed under a proprietary license. Permit only
-        # that package instead of enabling every unfree Nix package globally.
-        config.allowUnfreePredicate = pkg:
-          builtins.elem (nixpkgs.lib.getName pkg) [ "claude-code" ];
-      };
-
+      # claude-code and codex were removed from this list on 2026-09-11.
+      # They release far faster than nixpkgs follows - at the moment of the
+      # move nixpkgs carried claude-code 2.1.228 and codex 0.147.0 against
+      # upstream 2.1.268 and 0.154.0 - and a Nix profile cannot self-update
+      # at all, because the store is read-only and `claude update` /
+      # `codex update` need to rewrite their own binary. Both now live in
+      # ~/.local and update themselves:
+      #   claude   native build on the `latest` channel, updates on launch
+      #   codex    npm -g with prefix ~/.local, updated by `codex update`
+      # Do not add either back here. The nix profile comes before
+      # ~/.local/bin in the PATH that `bash -l` builds, so a reinstated
+      # package silently shadows the self-updating copy.
+      # `nodejs` stays - the codex npm install runs on it.
       cliTools = pkgs.buildEnv {
         name = "cli-tools";
 
         paths = with pkgs; [
           bat
-          claude-code
-          codex
           eza
           fd
           fzf
