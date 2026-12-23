@@ -75,6 +75,7 @@ app_rules = [
   { app_id = "com.openai.codex", workspace = "C" },
   { app_id = "com.anthropic.claudefordesktop", workspace = "C" },
   { app_id = "org.keepassxc.keepassxc", workspace = "Q" },
+  { app_id = "com.wireguard.macos", workspace = "Q" },
   { app_id = "com.apple.Safari", workspace = "Y" },
   { app_id = "Mattermost.Desktop", workspace = "W" },
   { app_id = "com.microsoft.SkypeForBusiness", workspace = "W" },
