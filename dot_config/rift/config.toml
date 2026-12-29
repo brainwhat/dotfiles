@@ -67,6 +67,9 @@ workspace_rules = [
 ]
 app_rules = [
   { app_id = "ru.keepcoder.Telegram", workspace = "T" },
+  # Telegram opens its context menu as an ordinary window. Without this rule Rift
+  # tiles the menu for a moment, squeezing the main window on every right click.
+  { app_id = "ru.keepcoder.Telegram", is_resizable = false, manage = false },
   { app_id = "com.apple.ActivityMonitor", workspace = "T" },
   { app_id = "com.ardia.browser", workspace = "B" },
   { app_id = "app.zen-browser.zen", workspace = "B" },
