@@ -53,6 +53,8 @@ default_workspace_count = 31
 default_workspace = 2
 auto_assign_windows = true
 preserve_focus_per_workspace = true
+# Steam names a window only after creating it; without this the rules below miss it.
+reapply_app_rules_on_title_change = true
 # homerow-keys.swift addresses workspaces by position: keep both lists in sync.
 workspace_names = ["A", "B", "C", "D", "E", "F", "G", "I", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
 # AeroSpace pinned these to the "secondary" monitor. Rift has no such selector;
@@ -70,6 +72,17 @@ app_rules = [
   # Telegram opens its context menu as an ordinary window. Without this rule Rift
   # tiles the menu for a moment, squeezing the main window on every right click.
   { app_id = "ru.keepcoder.Telegram", is_resizable = false, manage = false },
+  # Steam under CrossOver draws its own frame, so macOS reports its windows as dialogs
+  # and Rift leaves them on top of every workspace unless told to manage them. Menus
+  # have no title, so no rule matches and Rift keeps ignoring them. The first matching
+  # rule wins for each setting.
+  { app_name = "steam", title_regex = "^notificationtoasts", manage = false },
+  { app_name = "steam", title_regex = "^Steam$", manage = true, floating = false },
+  { app_name = "steam", title_regex = ".", manage = true, floating = true },
+  # Windows games run as "<name>.exe". A full-screen one cannot shrink, so tiling
+  # pushes it below the menu bar and cuts off the bottom. Floating centers it once;
+  # after the game re-enters full screen Rift remembers the right position.
+  { app_name = ".exe", title_regex = ".", manage = true, floating = true },
   { app_id = "com.apple.ActivityMonitor", workspace = "T" },
   { app_id = "com.ardia.browser", workspace = "B" },
   { app_id = "app.zen-browser.zen", workspace = "B" },
